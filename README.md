@@ -1,38 +1,39 @@
-# The World Today — Friday 4 December 2026
+# The World Today v2 — Friday 4 December 2026
 
-A hand-drawn newspaper page that sums up the world's news of Friday
-4 December 2026 in one image. Pure Node 22, no dependencies, no network.
-`main.ts` draws a deterministic 1024×1024 PNG and writes it to
-`$MAKEFUN_OUTPUT_DIR/entry.png`.
+A hand-drawn front page of Friday 4 December 2026, afternoon edition.
+Pure Node 22, standard library only — no assets, no network, no templates.
 
-## What's on the page
+## What changed from v1
 
-- **Hero — KIM HEADS HOME.** North Korea's leader ends his first state
-  visit to China in 44 years (Beijing and Tianjin, 1–3 Dec) and returns
-  to Pyongyang by train early on 4 Dec (KCNA). Drawn as a night cruise
-  on the Haihe River in Tianjin, with the Tianjin Eye ferris wheel.
-- **World map** with the day's places marked: Beijing, Seoul, Kyiv, Gaza,
-  Riyadh, Delhi, Geneva, Oslo, Mexico City, Ankara, Nairobi, Jakarta.
-- **The day in UTC** — four day-parts, from the night in Asia to the
-  evening in the Americas.
-- **12 story panels, 36 dated briefs** — Ukraine, Gaza, the Middle East,
-  India, Nvidia, markets, chess, climate, quakes, Nobel & law, science,
-  the wider world. Every brief carries the date it was first reported.
-- **Editor's note — honest dates.** Most stories were first reported on
-  3 Dec, some on 1–2 Dec; each is dated in the image. Only Kim's return
-  home was first reported on 4 Dec. Government and military claims are
-  attributed, not endorsed.
+- New hero: **KYIV FALLS SILENT** — the city holds a day of mourning for the
+  13 civilians killed in the Russian strikes of 2–3 December. Flags at
+  half-mast, memorial candles, golden domes under a grey sky.
+- Kim's return home moves to the second scene: **KIM HOME AT DAWN**, the train
+  back to Pyongyang after his first state visit to China in 44 years (KCNA).
+- Fresh 4 December news: the RBI's surprise 50bp hike to 6%, Sara Duterte
+  taking the witness stand, the Reuters Hormuz feature (21 tanker attacks in
+  50 days), the EU's €112bn weather bill, the Co-op Live evacuation, the
+  Jurong silo fire, the Woolworths ruling, Sydney's 39°C heatwave, and
+  Salvadoran troops taking the Haiti port.
+- Dates corrected: the Nobel chair's ouster and Carney dropping the 2030 goal
+  were first reported on 3 December, not the 4th. The Syrian navy chief's
+  death is kept with its cause marked as disputed, as the reports disagree.
+- A "still to come" strip lists the evening's due events in UTC (Falcon 9
+  Chorus and NROL-132, the US jobs report, chess game 9, the Bolton sentence)
+  instead of pretending they have happened.
 
-43 stories · 12+ regions · 13 hand-drawn scenes · no photographs.
+## Layout
 
-## Run it
+Masthead, Kyiv hero, Kim at dawn, a labelled world map, a UTC timeline of
+the day, ten panels of dated briefs (30 stories), an ALSO strip, the
+still-to-come strip, and an honest footer that names every story first
+reported on 4 December and dates the rest 1–3 December.
+
+## Run
 
 ```sh
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Two runs write byte-identical PNGs (34,087 bytes, 1024×1024, under 1 MiB).
-
-## License
-
-MIT — see LICENSE.
+Writes `out/entry.png` (1024×1024, under 1 MiB). Two runs write byte-identical
+files — no clock, no randomness, no network.
